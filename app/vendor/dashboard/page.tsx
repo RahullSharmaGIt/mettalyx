@@ -17,6 +17,7 @@ import { IndustrialStatCard } from "@/components/vendor/industrial-stat-card";
 import { IndustrialBidPipeline } from "@/components/vendor/industrial-bid-pipeline";
 import { IndustrialWonJobsList } from "@/components/vendor/industrial-won-jobs-list";
 import { IndustrialPulse } from "@/components/vendor/industrial-pulse";
+import { VendorLiveJobBanner } from "@/components/vendor/vendor-live-job-banner";
 
 export const metadata = {
     title: "Vendor Dashboard | METALLYX",
@@ -91,6 +92,7 @@ export default async function VendorDashboardPage() {
 
     return (
         <div className="p-8 space-y-8">
+            <VendorLiveJobBanner />
             {/* Header Section */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>

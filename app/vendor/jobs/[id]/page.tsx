@@ -20,18 +20,24 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { SecureFileLink } from "@/components/shared/secure-file-link";
 
-export default async function WonJobDetailPage({ params }: any) {
+export default async function WonJobDetailPage({
+    params,
+}: {
+    params: Promise<{ id: string }>;
+}) {
     const session = await auth();
 
     if (!session || session.user.role !== UserRole.VENDOR) {
         redirect("/auth/login");
     }
 
+    const { id } = await params;
+
     const bidData = await prisma.bid.findUnique({
         where: {
             vendorId_jobId: {
                 vendorId: session.user.id!,
-                jobId: params?.id || ""
+                jobId: id
             }
         },
         include: {

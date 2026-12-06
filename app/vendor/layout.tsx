@@ -3,6 +3,10 @@ import prisma from "@/lib/prisma";
 import { UserRole } from "@prisma/client";
 import { redirect } from "next/navigation";
 import { IndustrialLayoutWrapper } from "@/components/vendor/industrial-layout-wrapper";
+import { VendorSocketProvider } from "@/components/vendor/vendor-socket-provider";
+
+//Pass session.user.id to the socket initializer.
+
 
 export default async function VendorLayout({
     children,
@@ -11,9 +15,13 @@ export default async function VendorLayout({
 }) {
     const session = await auth();
 
-    if (!session || session.user.role !== UserRole.VENDOR) {
-        redirect("/auth/login");
-    }
+    if (
+    !session ||
+    session.user.role !== UserRole.VENDOR ||
+    !session.user.id
+) {
+    redirect("/auth/login");
+}
 
     const user = await prisma.user.findUnique({
         where: { id: session.user.id },
@@ -23,8 +31,10 @@ export default async function VendorLayout({
     const vendorName = user?.companyName || user?.name || "Vendor";
 
     return (
-        <IndustrialLayoutWrapper vendorName={vendorName}>
-            {children}
-        </IndustrialLayoutWrapper>
+        <VendorSocketProvider userId={session.user.id}>
+            <IndustrialLayoutWrapper vendorName={vendorName}>
+                {children}
+            </IndustrialLayoutWrapper>
+        </VendorSocketProvider>
     );
 }
